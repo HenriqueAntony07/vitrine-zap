@@ -1,0 +1,20 @@
+/* ==========================================================================
+   FRONT-END · Design tokens — cores, raios, sombras. Edite aqui para mudar o visual.
+   ========================================================================== */
+:root{
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --bg:#f6f4ee;--surface:#fff;--surface-2:#efece3;--fg:#1d2420;--muted:#5d665f;--line:#e4e0d4;
+  --brand:#0e7a55;--brand-strong:#095c40;--brand-soft:#e1f3ea;--on-brand:#fff;
+  --danger:#b3261e;--danger-soft:#fbe9e7;--focus:#2d6cdf;
+  --st-novo:#2d6cdf;--st-empreparo:#d98a00;--st-entregue:#0e7a55;--st-cancelado:#8a8f8b;
+  --r-sm:10px;--r-md:16px;--r-lg:24px;
+  --sh-1:0 1px 2px rgba(20,30,25,.06),0 6px 16px rgba(20,30,25,.06);
+  --sh-2:0 10px 30px rgba(9,92,64,.28);
+  --nav-h:64px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#121613;--surface:#1b211d;--surface-2:#252d27;--fg:#eef2ee;--muted:#a9b3ab;--line:#2c352f;
+  --brand:#3fc08c;--brand-strong:#2a9d70;--brand-soft:#17322a;--on-brand:#04281b;--danger:#f5b5b0;--danger-soft:#3a1f1d;--sh-2:0 10px 30px rgba(0,0,0,.45)}}
+:root[data-theme="dark"]{
+  --bg:#121613;--surface:#1b211d;--surface-2:#252d27;--fg:#eef2ee;--muted:#a9b3ab;--line:#2c352f;
+  --brand:#3fc08c;--brand-strong:#2a9d70;--brand-soft:#17322a;--on-brand:#04281b;--danger:#f5b5b0;--danger-soft:#3a1f1d;--sh-2:0 10px 30px rgba(0,0,0,.45)}

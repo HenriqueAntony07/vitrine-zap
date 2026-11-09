@@ -1,0 +1,12 @@
+/* ==========================================================================
+   FRONT-END · Base — reset, tipografia, foco visível e acessibilidade
+   ========================================================================== */
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 var(--font);padding-top:env(safe-area-inset-top,0px);-webkit-tap-highlight-color:transparent}
+h1{font-size:1.4rem;line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:26px 0 8px}
+p{margin:0 0 8px}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.mut{color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
