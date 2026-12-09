@@ -1,9 +1,9 @@
 /**
  * FRONT-END · serviço: upload de foto do produto.
  * A imagem é reduzida no navegador (máx. 800px, JPEG) antes de enviar: economiza dados no celular.
- * Com Supabase vai para o Storage (bucket `produtos`, só o admin envia); no modo local vira data URL.
+ * Com Back4App vai como Parse.File (só o admin pode enviar, regra no Cloud Code); no modo local vira data URL.
  */
-import {sb} from './supabase.js';
+import {Parse, online} from './parse.js';
 function comprimir(file) {
   return new Promise((ok, no) => {
     const img = new Image(), url = URL.createObjectURL(file);
@@ -23,9 +23,8 @@ export async function enviarFoto(file) {
   if (!file.type.startsWith('image/')) throw {aviso: 'Escolha um arquivo de imagem.'};
   if (file.size > 10 * 1024 * 1024) throw {aviso: 'A imagem passa de 10 MB.'};
   const blob = await comprimir(file);
-  if (!sb) return dataUrl(blob);
-  const nome = Date.now() + '.jpg';
-  const {error} = await sb.storage.from('produtos').upload(nome, blob, {contentType: 'image/jpeg'});
-  if (error) throw error;
-  return sb.storage.from('produtos').getPublicUrl(nome).data.publicUrl;
+  if (!online) return dataUrl(blob);
+  const arq = new Parse.File('foto.jpg', blob, 'image/jpeg');
+  await arq.save();
+  return arq.url();
 }

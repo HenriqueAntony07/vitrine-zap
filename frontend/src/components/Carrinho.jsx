@@ -1,7 +1,7 @@
 /**
  * FRONT-END · tela do CLIENTE: carrinho + finalização.
  * Escolha entre Entrega (pede endereço) e Retirada na loja. Valida os campos e envia o pedido ao WhatsApp.
- * Com Supabase, o cliente precisa estar logado (nome, telefone e endereço vêm do cadastro).
+ * O cliente precisa estar logado (nome, telefone e endereço vêm do cadastro).
  */
 import {useState, useEffect} from 'react';
 import {html} from '../lib/html.js';

@@ -1,16 +1,17 @@
 /**
  * FRONT-END · tela de CONTA (cliente e admin): entrar, criar conta (nome, telefone e endereço) e editar dados.
- * Só existe quando o Supabase está configurado.
+ * No modo local usa as contas de demonstração; online, o Back4App.
  */
-import {useState} from 'react';
+import {useState, useEffect} from 'react';
 import {html} from '../lib/html.js';
 import Campo from './Campo.jsx';
 import {entrar, cadastrar, sair, salvarPerfil} from '../services/auth.js';
+import {online} from '../services/parse.js';
 
 const msgErro = err =>
   /confirmar/.test(err.message) ? 'Cadastro criado! Confirme o e-mail para entrar.'
   : /already|registered/i.test(err.message) ? 'Este e-mail já está cadastrado. Use a aba "Entrar".'
-  : /Invalid login/i.test(err.message) ? 'E-mail ou senha incorretos.'
+  : /invalid (login|username)/i.test(err.message) ? 'E-mail ou senha incorretos.'
   : 'Não foi possível concluir. Tente de novo.';
 const checar = p => {
   const x = {};
@@ -47,6 +48,8 @@ function Perfil({sess, perfil, recarregar, toast}) {
 export default function Conta({sess, perfil, recarregar, toast}) {
   const [modo, setModo] = useState('entrar'), [f, setF] = useState({email: '', senha: '', nome: '', telefone: '', endereco: ''});
   const [e, setE] = useState({}), [b, setB] = useState(false);
+  // Ao entrar, o formulário volta ao estado inicial (assim, depois de sair, abre em "Entrar")
+  useEffect(() => { if (sess) { setModo('entrar'); setE({}); setF({email: '', senha: '', nome: '', telefone: '', endereco: ''}); } }, [sess]);
   if (sess) return html`<${Perfil} sess=${sess} perfil=${perfil} recarregar=${recarregar} toast=${toast}/>`;
   const cad = modo === 'cadastrar', set = k => ev => setF({...f, [k]: ev.target.value});
   const enviar = async ev => {
@@ -68,6 +71,11 @@ export default function Conta({sess, perfil, recarregar, toast}) {
     <div className="chips" role="group" aria-label="Escolha">
       <button aria-pressed=${!cad} onClick=${() => { setModo('entrar'); setE({}); }}>Entrar</button>
       <button aria-pressed=${cad} onClick=${() => { setModo('cadastrar'); setE({}); }}>Criar conta</button></div>
+    ${!online && !cad && html`<div className="card"><strong>Modo demonstração</strong>
+      <p className="mut">Duas contas prontas para mostrar o app. Toque para preencher e depois em Entrar.</p>
+      <div className="row"><button type="button" onClick=${() => setF({...f, email: 'admin@demo.com', senha: 'admin123'})}>Admin</button>
+        <button type="button" onClick=${() => setF({...f, email: 'cliente@demo.com', senha: 'cliente123'})}>Cliente</button></div>
+      <p className="mut">Admin: admin@demo.com / admin123<br/>Cliente: cliente@demo.com / cliente123</p></div>`}
     <form onSubmit=${enviar} noValidate>
       <${Campo} id="c-email" type="email" autoComplete="username" rotulo="E-mail" value=${f.email} onInput=${set('email')} erro=${e.email}/>
       <${Campo} id="c-senha" type="password" autoComplete=${cad ? 'new-password' : 'current-password'} rotulo="Senha (mín. 6 caracteres)" value=${f.senha} onInput=${set('senha')} erro=${e.senha}/>
